@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/cover.png" alt="Cyclop" width="720"></p>
+
 # Cyclop
 
 [English](README.md) · **Русский**
