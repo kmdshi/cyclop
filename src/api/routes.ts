@@ -6,6 +6,7 @@ import { HttpError } from '../errors';
 import { ownerScope, requireAuth } from './auth';
 import { monitorView, projectsWithHealth, type MonitorRow } from './health';
 import { decodeCursor, page, parseLimit } from './pagination';
+import { loadTimeline, MAX_TIMELINE_HOURS } from './timeline';
 
 export const api = new Hono<AppEnv>({ strict: false });
 api.use('*', requireAuth);
@@ -118,6 +119,14 @@ api.get('/projects/:id', async (c) => {
   const p = await loadProject(c, intParam(c, 'id'));
   const [project] = await projectsWithHealth(c.env.DB, [p]);
   return c.json({ project, ...connectInfo(c, p) });
+});
+
+api.get('/projects/:id/timeline', async (c) => {
+  const p = await loadProject(c, intParam(c, 'id'));
+  const raw = c.req.query('hours');
+  const hours = raw === undefined ? MAX_TIMELINE_HOURS : Number(raw);
+  if (!Number.isInteger(hours) || hours < 1 || hours > MAX_TIMELINE_HOURS) bad('hours', `integer 1..${MAX_TIMELINE_HOURS}`);
+  return c.json(await loadTimeline(c.env.DB, p.id, hours));
 });
 
 api.patch('/projects/:id', async (c) => {

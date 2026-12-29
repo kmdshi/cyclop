@@ -101,6 +101,23 @@
 - `crash_free_sessions_24h` равно `null`, если сессий не было.
 - `open_issues` считает issues, которые не в статусе `resolved`.
 
+### `GET /v1/projects/:id/timeline`
+
+Почасовые ряды для графиков. `hours`: 1–72 (по умолчанию 72, столько хранятся сырые данные). Корзины от старых к новым, последняя — текущий час.
+
+```json
+{
+  "hours": [1798524000000, 1798527600000],
+  "events": [{ "critical": 0, "high": 0, "medium": 0, "low": 0 }, { "critical": 2, "high": 0, "medium": 0, "low": 1 }],
+  "sessions": [{ "total": 0, "crashed": 0 }, { "total": 2, "crashed": 0 }],
+  "checkins": { "12": [{ "at": 1798534371634, "status": "ok", "duration": 0.3 }] }
+}
+```
+
+- `events`: события за час по важности.
+- `sessions`: сессии, начатые за час (одиночные и агрегаты вместе).
+- `checkins`: сырые check-in по id монитора, от старых к новым, всего не больше 2000.
+
 ### `PATCH /v1/projects/:id`
 
 Любые из полей `name`, `critical_flows`, `silence_hours`, `silence_alert_enabled`. Возвращает `{ "project": {...} }`.

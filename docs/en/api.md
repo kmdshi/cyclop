@@ -101,6 +101,23 @@ Project object:
 - `crash_free_sessions_24h` is `null` when there were no sessions.
 - `open_issues` counts issues that are not `resolved`.
 
+### `GET /v1/projects/:id/timeline`
+
+Hourly series for charts. `hours`: 1–72 (default 72, the raw-data retention). Buckets go oldest first; the last one is the current hour.
+
+```json
+{
+  "hours": [1798524000000, 1798527600000],
+  "events": [{ "critical": 0, "high": 0, "medium": 0, "low": 0 }, { "critical": 2, "high": 0, "medium": 0, "low": 1 }],
+  "sessions": [{ "total": 0, "crashed": 0 }, { "total": 2, "crashed": 0 }],
+  "checkins": { "12": [{ "at": 1798534371634, "status": "ok", "duration": 0.3 }] }
+}
+```
+
+- `events`: events received per hour, by severity.
+- `sessions`: sessions started per hour (single sessions and aggregates together).
+- `checkins`: raw check-ins per monitor id, oldest first, at most 2000 in total.
+
 ### `PATCH /v1/projects/:id`
 
 Any of `name`, `critical_flows`, `silence_hours`, `silence_alert_enabled`. Returns `{ "project": {...} }`.
