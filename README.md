@@ -1,5 +1,7 @@
 <p align="center"><img src="assets/cover.png" alt="Cyclop" width="720"></p>
 
+<p align="center"><b>Best experienced with <a href="https://github.com/kmdshi/moorage">Moorage</a></b></p>
+
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License"></a>
   <img src="https://img.shields.io/badge/Cloudflare_Workers-F38020?style=flat-square&logo=cloudflareworkers&logoColor=white" alt="Cloudflare Workers">
@@ -72,5 +74,3 @@ That's it. Errors, sessions and heartbeats show up in the API, and alerts arrive
 | [How it works](docs/en/concepts.md) | Grouping, issue lifecycle, liveness, alerts, limits, retention |
 | [Management API](docs/en/api.md) | REST reference |
 | [Self-hosting](docs/en/self-hosting.md) | Deploy to Cloudflare Workers + D1, local development |
-
-Best experienced with Moorage.
