@@ -2,6 +2,7 @@ import { sendAlert } from '../alerts/notify';
 import { AGGREGATES_RETENTION_DAYS, CLEANUP_INTERVAL_MS, RETENTION_DAYS } from '../config';
 import { getMeta, setMeta } from '../db';
 import type { Env } from '../env';
+import { runUrlChecks } from './urls';
 
 const DAY = 24 * 3600_000;
 
@@ -25,12 +26,12 @@ export async function checkMonitors(env: Env, now: number): Promise<void> {
 
   const { results } = await db
     .prepare(
-      `SELECT m.id, m.slug, m.status, m.alerted_state, m.last_checkin_at, m.expected_interval_minutes, p.id AS project_id, p.name AS project
+      `SELECT m.id, m.slug, m.status, m.alerted_state, m.last_checkin_at, m.expected_interval_minutes, m.check_url, p.id AS project_id, p.name AS project
        FROM monitors m JOIN projects p ON p.id = m.project_id
        WHERE (m.status IN ('missed', 'error') AND COALESCE(m.alerted_state, '') != m.status)
           OR (m.status = 'ok' AND m.alerted_state IS NOT NULL)`,
     )
-    .all<{ id: number; slug: string; status: string; alerted_state: string | null; last_checkin_at: number | null; expected_interval_minutes: number | null; project_id: number; project: string }>();
+    .all<{ id: number; slug: string; status: string; alerted_state: string | null; last_checkin_at: number | null; expected_interval_minutes: number | null; check_url: string | null; project_id: number; project: string }>();
 
   for (const m of results) {
     const name = `${m.project} / ${m.slug}`;
@@ -41,7 +42,7 @@ export async function checkMonitors(env: Env, now: number): Promise<void> {
       text = `⏰ ${name}: нет пинга ${m.last_checkin_at ? ago(now - m.last_checkin_at) : ''} (ожидался каждые ${m.expected_interval_minutes} мин)`;
     } else if (m.status === 'error') {
       kind = 'monitor_error';
-      text = `❌ ${name}: check-in со статусом error`;
+      text = m.check_url ? `❌ ${name}: ${m.check_url} не отвечает 2xx` : `❌ ${name}: check-in со статусом error`;
     } else {
       kind = 'monitor_recovered';
       text = `✅ ${name}: снова живо`;
@@ -100,6 +101,7 @@ export async function cleanup(env: Env, now: number, force = false): Promise<boo
 
 export async function runCron(env: Env, now = Date.now()): Promise<void> {
   for (const [name, job] of [
+    ['urls', () => runUrlChecks(env, now)],
     ['monitors', () => checkMonitors(env, now)],
     ['silence', () => checkSilence(env, now)],
     ['cleanup', () => cleanup(env, now)],

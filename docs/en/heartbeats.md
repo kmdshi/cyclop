@@ -69,6 +69,10 @@ You only need `interval` and `grace` once (or keep them in the URL, which does n
 
 Response: `{"ok": true, "monitor": "nightly-backup", "status": "ok"}`. An invalid key returns `401`.
 
+### URL checks
+
+For a site, mini app or API that has nothing to send, let Cyclop check it: `POST /v1/projects/:id/monitors` with `slug` and `check_url` ([API](api.md)). Every 5 minutes the cron requests the URL; a non-2xx response or a 10 s timeout turns the monitor to `error` and sends an alert. At most 30 URL checks per deployment (Workers subrequest limit).
+
 ## Examples
 
 ### cron

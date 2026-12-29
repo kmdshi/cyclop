@@ -152,6 +152,16 @@ A paginated list of monitor objects:
 
 `deadline_at` is when the monitor will go `missed` if no check-in arrives. It's `null` when no interval is set.
 
+### `POST /v1/projects/:id/monitors`
+
+Creates a URL check: Cyclop itself requests `check_url` every 5 minutes (on the cron) and records a check-in, `ok` for any 2xx response, `error` otherwise or after a 10 s timeout. Posting the same `slug` again changes the URL.
+
+```json
+{ "slug": "mini-app", "check_url": "https://app.example.com/" }
+```
+
+**201:** `{ "monitor": {...} }`. Monitor objects carry `check_url` (`null` for SDK and `/hb` monitors).
+
 ### `PATCH /v1/monitors/:id`
 
 ```json

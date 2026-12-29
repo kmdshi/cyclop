@@ -152,6 +152,16 @@
 
 `deadline_at` — момент, когда монитор станет `missed`, если check-in не придёт. Равен `null`, если интервал не задан.
 
+### `POST /v1/projects/:id/monitors`
+
+Создаёт проверку адреса: Cyclop сам раз в 5 минут (по cron) запрашивает `check_url` и пишет check-in: `ok` на любой ответ 2xx, `error` на всё остальное или после таймаута 10 с. Повторный запрос с тем же `slug` меняет адрес.
+
+```json
+{ "slug": "mini-app", "check_url": "https://app.example.com/" }
+```
+
+**201:** `{ "monitor": {...} }`. В объекте монитора есть `check_url` (`null` у мониторов из SDK и `/hb`).
+
 ### `PATCH /v1/monitors/:id`
 
 ```json

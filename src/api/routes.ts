@@ -7,6 +7,8 @@ import { ownerScope, requireAuth } from './auth';
 import { monitorView, projectsWithHealth, type MonitorRow } from './health';
 import { decodeCursor, page, parseLimit } from './pagination';
 import { loadTimeline, MAX_TIMELINE_HOURS } from './timeline';
+import { normalizeSlug } from '../ingest/checkin';
+import { URL_CHECK_INTERVAL_MINUTES, validCheckUrl } from '../cron/urls';
 
 export const api = new Hono<AppEnv>({ strict: false });
 api.use('*', requireAuth);
@@ -169,6 +171,26 @@ api.get('/projects/:id/monitors', async (c) => {
     .all<MonitorRow>();
   const pg = page(results, limit, (m) => m.id);
   return c.json({ data: pg.data.map(monitorView), next_cursor: pg.next_cursor });
+});
+
+/** A monitor Cyclop checks itself: the cron requests check_url every 5 minutes. Same slug again updates the URL. */
+api.post('/projects/:id/monitors', async (c) => {
+  const p = await loadProject(c, intParam(c, 'id'));
+  const b = await jsonBody(c);
+  const slug = normalizeSlug(b.slug);
+  if (!slug) bad('slug', 'lowercase letters, digits, _ . -, up to 64 chars');
+  const url = validCheckUrl(b.check_url);
+  if (!url) bad('check_url', 'http(s) URL');
+  const row = await c.env.DB.prepare(
+    `INSERT INTO monitors (project_id, slug, status, expected_interval_minutes, grace_minutes, check_url, created_at)
+     VALUES (?1, ?2, 'ok', ?3, ?3, ?4, ?5)
+     ON CONFLICT (project_id, slug) DO UPDATE SET check_url = excluded.check_url,
+       expected_interval_minutes = COALESCE(expected_interval_minutes, excluded.expected_interval_minutes)
+     RETURNING *`,
+  )
+    .bind(p.id, slug, URL_CHECK_INTERVAL_MINUTES, url, Date.now())
+    .first<MonitorRow>();
+  return c.json({ monitor: monitorView(row!) }, 201);
 });
 
 async function loadMonitor(c: Context<AppEnv>): Promise<MonitorRow> {

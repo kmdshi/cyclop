@@ -69,6 +69,10 @@ POST /hb/<project_id>/<slug>?key=<public_key>&status=ok
 
 Ответ: `{"ok": true, "monitor": "nightly-backup", "status": "ok"}`. На неверный ключ — `401`.
 
+### Проверка адреса
+
+Сайт, mini app или API, которым нечего присылать, Cyclop может проверять сам: `POST /v1/projects/:id/monitors` со `slug` и `check_url` ([API](api.md)). Раз в 5 минут cron запрашивает адрес; ответ не 2xx или таймаут 10 с переводят монитор в `error` и шлют алерт. Не больше 30 проверок адресов на одну установку (лимит subrequest-ов Workers).
+
 ## Примеры
 
 ### cron

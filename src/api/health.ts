@@ -13,6 +13,7 @@ export interface MonitorRow {
   last_status: string | null;
   last_duration: number | null;
   alerted_state: string | null;
+  check_url: string | null;
   created_at: number;
 }
 
@@ -32,6 +33,7 @@ export function monitorView(m: MonitorRow) {
     last_checkin_status: m.last_status,
     last_duration_sec: m.last_duration,
     deadline_at: next,
+    check_url: m.check_url,
     created_at: m.created_at,
   };
 }
