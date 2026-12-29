@@ -1,6 +1,8 @@
 name = "cyclop"
 main = "src/index.ts"
 compatibility_date = "2025-06-01"
+# URL checks: fetch other workers on the same account over the public internet (otherwise error 1042).
+compatibility_flags = ["global_fetch_strictly_public"]
 
 # Monitors and silence every 5 minutes, cleanup once a day.
 [triggers]
