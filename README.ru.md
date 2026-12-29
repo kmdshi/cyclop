@@ -62,3 +62,6 @@ curl -fsS "https://cyclop.example.com/hb/3/nightly-backup?key=5b2f8b…&status=o
 | [Heartbeat и мониторы](docs/ru/heartbeats.md) | Check-in из SDK, `/hb` для n8n, cron и shell, интервалы, missed |
 | [Как это устроено](docs/ru/concepts.md) | Группировка, статусы issue, живость, алерты, лимиты, хранение |
 | [Management API](docs/ru/api.md) | Справочник REST API |
+| [Self-hosting](docs/ru/self-hosting.md) | Деплой на Cloudflare Workers + D1, локальная разработка |
+
+Best experienced with Moorage.

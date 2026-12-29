@@ -62,3 +62,6 @@ That's it. Errors, sessions and heartbeats show up in the API, and alerts arrive
 | [Heartbeats and monitors](docs/en/heartbeats.md) | SDK check-ins, `/hb` for n8n, cron and shell, intervals and missed detection |
 | [How it works](docs/en/concepts.md) | Grouping, issue lifecycle, liveness, alerts, limits, retention |
 | [Management API](docs/en/api.md) | REST reference |
+| [Self-hosting](docs/en/self-hosting.md) | Deploy to Cloudflare Workers + D1, local development |
+
+Best experienced with Moorage.

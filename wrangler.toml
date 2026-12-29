@@ -1,0 +1,24 @@
+name = "cyclop"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+# Monitors and silence every 5 minutes, cleanup once a day.
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cyclop"
+# From `wrangler d1 create cyclop` (any value works for local dev).
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[vars]
+# Public URL used in DSNs, e.g. https://cyclop.example.com. Empty = request origin.
+PUBLIC_URL = ""
+
+# Secrets (wrangler secret put ...):
+#   ADMIN_TOKEN        — Management API token (required)
+#   TELEGRAM_BOT_TOKEN — optional
+#   TELEGRAM_CHAT_ID   — optional
+#   ALERT_WEBHOOK_URL  — optional, receives alert JSON via POST
