@@ -6,6 +6,7 @@ Cyclop — это один Cloudflare Worker с базой D1, TypeScript и Hon
 
 ```bash
 npm install
+cp wrangler.example.toml wrangler.toml
 npx wrangler login
 
 npx wrangler d1 create cyclop
@@ -30,6 +31,7 @@ Cron (`*/5 * * * *`) регистрируется автоматически и�
 ## Локальная разработка
 
 ```bash
+cp wrangler.example.toml wrangler.toml   # если ещё не сделано
 echo "ADMIN_TOKEN=dev-token" > .dev.vars
 npm run db:migrate:local
 npm run dev                     # http://127.0.0.1:8787

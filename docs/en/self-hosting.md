@@ -6,6 +6,7 @@ Cyclop is a single Cloudflare Worker with a D1 database, written in TypeScript o
 
 ```bash
 npm install
+cp wrangler.example.toml wrangler.toml
 npx wrangler login
 
 npx wrangler d1 create cyclop
@@ -30,6 +31,7 @@ Without alert channels, alerts go to the worker log (`wrangler tail`) and the `a
 ## Local development
 
 ```bash
+cp wrangler.example.toml wrangler.toml   # if not done yet
 echo "ADMIN_TOKEN=dev-token" > .dev.vars
 npm run db:migrate:local
 npm run dev                     # http://127.0.0.1:8787
