@@ -1,0 +1,24 @@
+# Cyclop
+
+> Minimal, self-hosted error and uptime monitoring on Cloudflare Workers + D1. Cyclop speaks the Sentry protocol: keep the official Sentry SDK and point its DSN at Cyclop. Anything without an SDK (cron, n8n, shell) sends a one-line HTTP heartbeat. No tracing, replay, profiling or source maps.
+
+Key facts:
+
+- DSN format: `https://<public_key>@<host>/<project_id>`. Create a project with `POST /v1/projects` (Bearer `ADMIN_TOKEN`); the response contains `dsn` and `heartbeat_url`.
+- Heartbeat: `GET /hb/<project_id>/<slug>?key=<public_key>&status=ok&interval=<minutes>`.
+- Severity tags on Sentry events: `flow` (matched against the project's `critical_flows`), `outcome` (`error_screen` | `recovered`), `severity` (`critical` | `high` | `medium` | `low`, explicit override).
+- Keep `tracesSampleRate` at 0; transactions are discarded.
+
+## Docs
+
+- [Getting started](https://raw.githubusercontent.com/kmdshi/cyclop/main/docs/en/getting-started.md): projects, DSN, what gets collected, recommended SDK settings
+- [Connecting SDKs](https://raw.githubusercontent.com/kmdshi/cyclop/main/docs/en/sdks.md): Flutter, Swift, React / browser, Tauri, Node.js, Python, Telegram bots
+- [Severity and tags](https://raw.githubusercontent.com/kmdshi/cyclop/main/docs/en/severity.md): severity rules, `flow` / `outcome` / `severity` tags, network errors
+- [Heartbeats and monitors](https://raw.githubusercontent.com/kmdshi/cyclop/main/docs/en/heartbeats.md): SDK check-ins, `/hb` parameters, cron / n8n / shell examples
+- [Management API](https://raw.githubusercontent.com/kmdshi/cyclop/main/docs/en/api.md): REST reference for projects, monitors, issues
+- [Self-hosting](https://raw.githubusercontent.com/kmdshi/cyclop/main/docs/en/self-hosting.md): deploy to Cloudflare, local development, code layout
+
+## Optional
+
+- [How it works](https://raw.githubusercontent.com/kmdshi/cyclop/main/docs/en/concepts.md): grouping, issue lifecycle, liveness, alerts, limits, retention
+- [Agent instructions](https://raw.githubusercontent.com/kmdshi/cyclop/main/AGENTS.md): step-by-step tasks for AI coding agents
