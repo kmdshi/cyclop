@@ -1,8 +1,15 @@
 <p align="center"><img src="assets/cover.png" alt="Cyclop" width="720"></p>
 
-# Cyclop
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License"></a>
+  <img src="https://img.shields.io/badge/Cloudflare_Workers-F38020?style=flat-square&logo=cloudflareworkers&logoColor=white" alt="Cloudflare Workers">
+  <img src="https://img.shields.io/badge/D1-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="D1">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Hono-E36002?style=flat-square&logo=hono&logoColor=white" alt="Hono">
+  <img src="https://img.shields.io/badge/Sentry_SDK-compatible-362D59?style=flat-square&logo=sentry&logoColor=white" alt="Sentry SDK compatible">
+</p>
 
-**English** · [Русский](README.ru.md)
+<p align="center"><b>English</b> · <a href="README.ru.md">Русский</a></p>
 
 Minimal error and uptime monitoring for all your projects: mobile apps, web frontends, desktop apps, backends, Telegram bots, scripts and automation workflows.
 

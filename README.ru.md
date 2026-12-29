@@ -1,8 +1,15 @@
 <p align="center"><img src="assets/cover.png" alt="Cyclop" width="720"></p>
 
-# Cyclop
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License"></a>
+  <img src="https://img.shields.io/badge/Cloudflare_Workers-F38020?style=flat-square&logo=cloudflareworkers&logoColor=white" alt="Cloudflare Workers">
+  <img src="https://img.shields.io/badge/D1-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="D1">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Hono-E36002?style=flat-square&logo=hono&logoColor=white" alt="Hono">
+  <img src="https://img.shields.io/badge/Sentry_SDK-compatible-362D59?style=flat-square&logo=sentry&logoColor=white" alt="Sentry SDK compatible">
+</p>
 
-[English](README.md) · **Русский**
+<p align="center"><a href="README.md">English</a> · <b>Русский</b></p>
 
 Минимальный мониторинг ошибок и «живости» для всех ваших проектов: мобильных приложений, веб-фронтендов, десктопа, бэкендов, Telegram-ботов, скриптов и n8n-воркфлоу.
 
